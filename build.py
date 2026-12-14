@@ -22,7 +22,7 @@ json.loads(re.search(r'ld\+json">(.*?)</script>', h, re.S).group(1))
 (here / 'index.html').write_text(out, encoding='utf8')
 print('index.html', round(len(out) / 1024), 'KB')
 
-# ---- the proposal: Spanish at /propuesta/ (default), English at /propuesta/en/. Every text is written [[English||Español]].
+# ---- the proposal: English at /propuesta/ (default), Spanish at /propuesta/es/. Every text is written [[English||Español]].
 # Each "today" was checked on their Google Business Profile and Instagram, December 2026.
 ROWS = [('[[Website||Sitio web]]', '[[None: Google shows “Add website”||No tiene: Google muestra “Agregar sitio web”]]', '[[Your own site, English and Spanish||Su propio sitio, en inglés y español]]'),
         ('[[Where people see your work||Dónde ven su trabajo]]', '[[Only on Instagram||Solo en Instagram]]', '[[Website, Google Maps and Instagram||Sitio web, Google Maps e Instagram]]'),
@@ -45,7 +45,8 @@ def page(i, up, site, sw):
     assert '{{' not in pg
     pg = re.sub(r'((?:src|href)=")((?:p|img)/)', r'\1' + up + r'\2', pg)
     return re.sub(r'url\((p/)', 'url(' + up + r'\1', pg)
-for f, pg in {'propuesta/index.html': page(1, '../', '../?lang=es', LANG.format(h='en/', l='en', a='View in English', t='EN')),
-              'propuesta/en/index.html': page(0, '../../', '../../?lang=en', LANG.format(h='../', l='es', a='Ver en español', t='ES'))}.items():
+# English is the default at /propuesta/, Spanish at /propuesta/es/
+for f, pg in {'propuesta/index.html': page(0, '../', '../?lang=en', LANG.format(h='es/', l='es', a='Ver en español', t='ES')),
+              'propuesta/es/index.html': page(1, '../../', '../../?lang=es', LANG.format(h='../', l='en', a='View in English', t='EN'))}.items():
     (here / f).parent.mkdir(parents=True, exist_ok=True); (here / f).write_text(pg, encoding='utf8')
     print(f, round(len(pg) / 1024), 'KB')

@@ -881,7 +881,7 @@ setTimeout(() => { armed = true; fabSet(); again(1400); }, 1000);
 hooks.push(hours);
 let saved = null; try { saved = localStorage.getItem('tsc-lang'); } catch {}
 const q = new URLSearchParams(location.search).get('lang');
-setLang(q === 'es' || q === 'en' ? q : saved || ((navigator.language || '').toLowerCase().startsWith('es') ? 'es' : 'en'));
+setLang(q === 'es' || q === 'en' ? q : saved || 'en');
 })();
 </script>
 </body>
