@@ -134,28 +134,68 @@ button,input,select,textarea{font:inherit;color:inherit}
 .tick li::after{content:"✦";margin-left:4px;opacity:.7}
 @keyframes slide{to{transform:translateX(-50%)}}
 
-/* Seat designer */
-.design{display:grid;gap:clamp(26px,4vw,60px);align-items:center}
-.stage{position:relative;display:grid;place-items:center;padding:44px 0 46px;max-width:520px;width:100%;margin-inline:auto;border-radius:28px;background:radial-gradient(70% 60% at 50% 40%,#2a2a30,#0e0e10 70%);box-shadow:inset 0 0 0 1px #26262b}
-.stage svg{width:min(78%,380px);height:auto;filter:drop-shadow(0 30px 30px rgba(0,0,0,.6))}
-.stage svg *{transition:fill .5s ease,stroke .5s ease}
-.stage .note{position:absolute;left:16px;bottom:14px;font-size:12px;color:#7d7d86}
-.stage .auto{position:absolute;right:14px;top:14px;display:flex;align-items:center;gap:7px;padding:6px 11px;border-radius:999px;background:#000a;font-size:12.5px;font-weight:700;color:#cfcfd4}
+/* Seat designer: the seat stays in view, options sit one tab at a time under it */
+.dz-head{max-width:760px}
+.cfg{display:grid;gap:18px;margin-top:30px}
+.stage{position:relative;overflow:hidden;border-radius:26px;background:radial-gradient(80% 70% at 50% 38%,#34343b,#121214 72%);box-shadow:inset 0 0 0 1px #2a2a30}
+.stage svg{display:block;width:min(100%,360px);height:auto;margin:0 auto;padding:30px 0 8px}
+.stage .part{transition:fill .45s ease}
+.stage .thr{transition:stroke .45s ease}
+.stage .lbl{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 16px 14px;font-size:13px;color:#9a9aa2}
+.stage .lbl b{color:#fff;font-weight:800;font-size:14.5px}
+.stage .real{position:absolute;left:14px;top:14px;display:flex;align-items:center;gap:8px;padding:4px 10px 4px 4px;border-radius:999px;background:#000c;font-size:12.5px;font-weight:700;color:#e6e6ea;opacity:0;transform:translateY(-6px);transition:.35s}
+.stage .real.on{opacity:1;transform:none}
+.stage .real img{width:30px;height:30px;border-radius:50%;object-fit:cover}
+.stage .auto{position:absolute;right:14px;top:14px;display:flex;align-items:center;gap:7px;padding:6px 11px;border-radius:999px;background:#000b;font-size:12.5px;font-weight:700;color:#cfcfd4}
 .stage .auto::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red);animation:blink 1.2s ease-in-out infinite}
-.design.touched .auto{display:none}
-.opts{display:grid;gap:18px}
-.opt h3{font:800 13px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
-.sw{display:flex;flex-wrap:wrap;gap:9px}
-.sw button{position:relative;width:40px;height:40px;border:0;border-radius:50%;background:var(--c);cursor:pointer;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 4px 10px -4px #000;transition:transform .2s}
-.sw button[aria-pressed=true]{transform:scale(1.1);box-shadow:0 0 0 3px var(--ink),0 0 0 5px #fff}
-.pills{display:flex;flex-wrap:wrap;gap:8px}
-.pills button{min-height:42px;padding:0 16px;border:0;border-radius:999px;background:#1d1d21;color:#d7d7dc;font-weight:700;font-size:15px;cursor:pointer;box-shadow:inset 0 0 0 1px #2e2e34}
+.cfg.touched .auto{display:none}
+.shine{transform:translateX(-120%)}
+.stage.flash .shine{animation:shine .8s ease-out}
+@keyframes shine{from{transform:translateX(-120%)}to{transform:translateX(120%)}}
+.panel{display:grid;gap:14px;min-width:0}
+.presets{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--pad) * -1);padding:2px var(--pad) 4px;scroll-snap-type:x proximity}
+.presets::-webkit-scrollbar{display:none}
+.presets button{flex:none;display:flex;align-items:center;gap:9px;min-height:50px;padding:5px 14px 5px 5px;border:0;border-radius:999px;background:#1d1d21;color:#e2e2e6;font-weight:700;font-size:14px;cursor:pointer;box-shadow:inset 0 0 0 1px #2e2e34;scroll-snap-align:start;transition:background .2s}
+.presets button img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+#presets button[aria-pressed=true]{background:#fff;color:#000}
+.ptitle{font:800 12.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:4px;border-radius:16px;background:#17171a;box-shadow:inset 0 0 0 1px #2a2a2f}
+.tabs button{display:flex;flex-direction:column;align-items:center;gap:5px;min-height:58px;padding:7px 2px;border:0;border-radius:12px;background:none;color:#a3a3ab;font-weight:800;font-size:12.5px;line-height:1.1;cursor:pointer}
+.tabs button i{width:20px;height:20px;border-radius:50%;background:var(--c,#555);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}
+.tabs button i.pt{border-radius:5px;background:repeating-linear-gradient(45deg,#777 0 2px,transparent 2px 6px),repeating-linear-gradient(-45deg,#777 0 2px,#2a2a2f 2px 6px)}
+.tabs button i.tx{display:grid;place-items:center;background:#2a2a2f;font:900 11px/1 var(--display);font-style:normal;color:#fff}
+.tabs button[aria-selected=true]{background:#fff;color:#000}
+.opt{display:flex;flex-wrap:wrap;gap:10px;min-height:56px;align-items:center}
+.opt[hidden]{display:none}
+.sw button{position:relative;width:46px;height:46px;border:0;border-radius:50%;background:var(--c);cursor:pointer;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 4px 10px -4px #000;transition:transform .2s}
+.sw button[aria-pressed=true]{transform:scale(1.08);box-shadow:0 0 0 3px var(--ink),0 0 0 5px #fff}
+.sw button[aria-pressed=true]::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-8.5'/%3E%3C/svg%3E") center/20px no-repeat;filter:drop-shadow(0 0 2px #000)}
+.sw.light button[aria-pressed=true]::after{filter:invert(1)}
+.pills button{min-height:46px;padding:0 16px;border:0;border-radius:999px;background:#1d1d21;color:#d7d7dc;font-weight:700;font-size:15px;cursor:pointer;box-shadow:inset 0 0 0 1px #2e2e34}
 .pills button[aria-pressed=true]{background:#fff;color:#000}
-.emb input{width:100%;max-width:320px;height:48px;padding:0 16px;border:0;border-radius:12px;background:#1d1d21;box-shadow:inset 0 0 0 1px #2e2e34;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
-.spec{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:6px;padding-top:20px;border-top:1px dashed #34343a}
-.spec p{flex:1 1 220px;font-size:15px;color:var(--mute)}
-.spec p b{display:block;color:#fff;font-size:17px}
-@media(min-width:900px){.design{grid-template-columns:1fr 1fr}}
+.txt{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.txt label{margin:0 0 5px;font-size:13px;color:var(--mute)}
+.txt input{min-height:48px;border:0;border-radius:12px;background:#1d1d21;box-shadow:inset 0 0 0 1px #2e2e34;color:#fff;font-weight:700}
+.txt input:focus{box-shadow:inset 0 0 0 2px var(--red)}
+#embin{text-transform:uppercase;letter-spacing:.06em}
+.send{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding-top:16px;border-top:1px dashed #34343a}
+.send .btn{flex:1 1 230px}
+.send button.ghost2{min-height:46px;padding:0 4px;border:0;background:none;color:#cfcfd4;font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+@media(min-width:900px){
+  .cfg{grid-template-columns:1.05fr 1fr;gap:clamp(28px,4vw,56px);align-items:start}
+  .stage{position:sticky;top:88px}
+  .stage svg{width:min(100%,420px);padding-top:44px}
+  .presets{margin-inline:0;padding-inline:0;flex-wrap:wrap;overflow:visible}
+}
+@media(max-width:899px){
+  /* phone: the seat sticks under the header so every tap shows on it */
+  .stage{position:sticky;top:70px;z-index:5;box-shadow:inset 0 0 0 1px #2a2a30,0 18px 30px -14px #000}
+  .stage svg{width:auto;height:min(34vh,270px);padding:44px 0 0}
+  .stage .lbl{padding:4px 14px 10px;font-size:12px}.stage .lbl b{font-size:13.5px}
+  .stage .real{left:10px;top:10px}.stage .auto{right:10px;top:10px}
+  #design{padding-top:44px}
+  .cfg{gap:14px}
+}
 @keyframes blink{50%{opacity:.25}}
 
 /* Before / after */
@@ -375,48 +415,88 @@ form .btn{width:100%;margin-top:4px}
 </div>
 
 <section class="sec quilt" id="design" aria-labelledby="h-design">
-  <div class="wrap design" id="designer">
-    <div class="stage rv">
-      <svg viewBox="0 0 300 380" role="img" aria-labelledby="seat-t">
-        <title id="seat-t">Illustration of a seat with your chosen colors</title>
-        <defs>
-          <pattern id="p-diamond" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H20M0 0V20" stroke="rgba(0,0,0,.42)" stroke-width="2.6" fill="none"/><path d="M0 0H20M0 0V20" style="stroke:var(--th)" stroke-width="1.1" stroke-dasharray="2.4 1.8" fill="none"/></pattern>
-          <pattern id="p-honey" width="18" height="31.2" patternUnits="userSpaceOnUse"><path d="M9 0l9 5.2v10.4L9 20.8 0 15.6V5.2zM9 20.8V31.2" stroke="rgba(0,0,0,.42)" stroke-width="2.6" fill="none"/><path d="M9 0l9 5.2v10.4L9 20.8 0 15.6V5.2zM9 20.8V31.2" style="stroke:var(--th)" stroke-width="1.1" stroke-dasharray="2.4 1.8" fill="none"/></pattern>
-          <pattern id="p-stripes" width="22" height="10" patternUnits="userSpaceOnUse"><path d="M11 0V10" stroke="rgba(0,0,0,.42)" stroke-width="2.6" fill="none"/><path d="M11 0V10" style="stroke:var(--th)" stroke-width="1.1" stroke-dasharray="2.4 1.8" fill="none"/></pattern>
-          <pattern id="p-plain" width="10" height="10" patternUnits="userSpaceOnUse"></pattern>
-          <linearGradient id="sheen" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset=".35" stop-color="#fff" stop-opacity=".12"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient>
-        </defs>
-        <rect x="124" y="74" width="9" height="34" rx="3" fill="#9a9aa2"/><rect x="167" y="74" width="9" height="34" rx="3" fill="#9a9aa2"/>
-        <rect x="88" y="12" width="124" height="74" rx="30" style="fill:var(--base)"/>
-        <rect x="88" y="12" width="124" height="74" rx="30" fill="url(#sheen)"/>
-        <text id="emb" x="150" y="57" text-anchor="middle" style="fill:var(--th);font:800 19px 'Big Shoulders Display',Impact,sans-serif;letter-spacing:.06em"></text>
-        <path d="M80 100Q150 88 220 100Q250 106 252 142L242 252H58L48 142Q50 106 80 100Z" style="fill:var(--base)"/>
-        <path d="M104 114Q150 106 196 114L191 242H109Z" style="fill:var(--acc)"/>
-        <path id="pb" d="M104 114Q150 106 196 114L191 242H109Z" fill="url(#p-diamond)"/>
-        <path d="M104 114Q150 106 196 114L191 242H109Z" fill="none" style="stroke:var(--th)" stroke-width="1.6" stroke-dasharray="3 2.2"/>
-        <path d="M80 100Q150 88 220 100Q250 106 252 142L242 252H58L48 142Q50 106 80 100Z" fill="url(#sheen)"/>
-        <path d="M36 262Q150 248 264 262Q276 266 274 292L264 342Q150 360 36 342L26 292Q24 266 36 262Z" style="fill:var(--base)"/>
-        <path d="M94 268Q150 260 206 268L201 338Q150 346 99 338Z" style="fill:var(--acc)"/>
-        <path id="pc" d="M94 268Q150 260 206 268L201 338Q150 346 99 338Z" fill="url(#p-diamond)"/>
-        <path d="M94 268Q150 260 206 268L201 338Q150 346 99 338Z" fill="none" style="stroke:var(--th)" stroke-width="1.6" stroke-dasharray="3 2.2"/>
-        <path d="M36 262Q150 248 264 262Q276 266 274 292L264 342Q150 360 36 342L26 292Q24 266 36 262Z" fill="url(#sheen)"/>
-      </svg>
-      <span class="auto" data-es="Mostrando ideas">Showing ideas</span>
-      <span class="note" data-es="Ilustración. Tu forro real se corta a la medida de tus asientos.">Illustration. Your real cover is cut to your exact seats.</span>
-    </div>
-    <div class="rv">
+  <div class="wrap">
+    <div class="dz-head rv">
       <p class="kick" data-es="Diséñalo tú">Design it yourself</p>
-      <h2 id="h-design" data-es="Tus asientos,<br><span class=red>tus colores.</span>">Your seats,<br><span class="red">your colors.</span></h2>
-      <p class="lede" data-es="Escoge los colores, el costurado y hasta un bordado. Te mandamos el diseño listo por WhatsApp.">Pick the colors, the stitch pattern, even an embroidered name. Send the design straight to the shop on WhatsApp.</p>
-      <div class="opts" style="margin-top:26px">
-        <div class="opt"><h3 data-es="Base">Base</h3><div class="sw" data-k="base"></div></div>
-        <div class="opt"><h3 data-es="Centro">Insert</h3><div class="sw" data-k="acc"></div></div>
-        <div class="opt"><h3 data-es="Costurado">Stitch pattern</h3><div class="pills" data-k="pat"></div></div>
-        <div class="opt"><h3 data-es="Color del hilo">Thread</h3><div class="sw" data-k="th"></div></div>
-        <div class="opt emb"><h3><label for="embin" style="margin:0;font:inherit" data-es="Bordado en la cabecera (opcional)">Headrest embroidery (optional)</label></h3><input id="embin" maxlength="12" placeholder="JEEP" autocomplete="off"></div>
-        <div class="spec">
-          <p><span data-es="Tu diseño">Your design</span><b id="spec"></b></p>
+      <h2 id="h-design" data-es="Tus asientos, <span class=red>tus colores.</span>">Your seats, <span class="red">your colors.</span></h2>
+      <p class="lede" data-es="Toca un color y mira cómo queda. Cuando te guste, mándalo al taller por WhatsApp.">Tap a color and watch your seat change. When you love it, send it to the shop on WhatsApp.</p>
+    </div>
+    <div class="cfg" id="designer">
+      <div class="stage" id="stage">
+        <svg viewBox="0 0 320 404" role="img" aria-labelledby="seat-t">
+          <title id="seat-t">Illustration of a seat with your chosen colors</title>
+          <defs>
+            <pattern id="p-diamond" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H18M0 0V18" stroke="rgba(0,0,0,.45)" stroke-width="2.6" fill="none"/><path class="thr" d="M0 1.2H18M1.2 0V18" style="stroke:var(--th)" stroke-width="1" stroke-dasharray="2.2 1.8" fill="none"/></pattern>
+            <pattern id="p-honey" width="18" height="31.2" patternUnits="userSpaceOnUse"><path d="M9 0l9 5.2v10.4L9 20.8 0 15.6V5.2zM9 20.8V31.2" stroke="rgba(0,0,0,.45)" stroke-width="2.6" fill="none"/><path class="thr" d="M9 1.3l7.9 4.6v9.4L9 19.6l-7.9-4.4V5.9zM10.2 20.8V31.2" style="stroke:var(--th)" stroke-width="1" stroke-dasharray="2 1.6" fill="none"/></pattern>
+            <pattern id="p-stripes" width="21" height="12" patternUnits="userSpaceOnUse"><rect width="21" height="12" fill="rgba(255,255,255,.05)"/><path d="M0 0V12" stroke="rgba(0,0,0,.5)" stroke-width="3" fill="none"/><path class="thr" d="M2.6 0V12" style="stroke:var(--th)" stroke-width="1" stroke-dasharray="2.2 1.8" fill="none"/></pattern>
+            <pattern id="p-perf" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="1.25" fill="rgba(0,0,0,.55)"/></pattern>
+            <pattern id="p-plain" width="10" height="10" patternUnits="userSpaceOnUse"></pattern>
+            <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+            <linearGradient id="sideL" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset=".22" stop-color="#000" stop-opacity=".08"/><stop offset=".45" stop-color="#fff" stop-opacity=".13"/><stop offset=".62" stop-color="#fff" stop-opacity="0"/><stop offset=".86" stop-color="#000" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient>
+            <linearGradient id="topD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient>
+            <linearGradient id="shineG" x1="0" x2="1"><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset=".65" stop-color="#fff" stop-opacity="0"/></linearGradient>
+            <clipPath id="seatClip"><rect x="98" y="14" width="124" height="80" rx="34"/><path d="M84 108C120 95 200 95 236 108 264 118 270 152 264 192L252 272C250 284 242 290 230 290H90C78 290 70 284 68 272L56 192C50 152 56 118 84 108Z"/><path d="M46 300C108 287 212 287 274 300 292 304 296 322 290 340L280 372C276 384 264 390 250 390H70C56 390 44 384 40 372L30 340C24 322 28 304 46 300Z"/></clipPath>
+          </defs>
+          <ellipse cx="160" cy="394" rx="130" ry="9" fill="#000" opacity=".55"/>
+          <rect x="128" y="86" width="10" height="30" rx="3" fill="#8b8b93"/><rect x="182" y="86" width="10" height="30" rx="3" fill="#8b8b93"/>
+          <g clip-path="url(#seatClip)">
+            <!-- headrest -->
+            <rect class="part base" x="98" y="14" width="124" height="80" rx="34"/>
+            <rect class="part acc" x="112" y="30" width="96" height="48" rx="20"/>
+            <rect class="pat" x="112" y="30" width="96" height="48" rx="20" fill="url(#p-diamond)" opacity=".0"/>
+            <rect class="thr" x="112" y="30" width="96" height="48" rx="20" fill="none" style="stroke:var(--th)" stroke-width="1.3" stroke-dasharray="3 2.2"/>
+            <text id="emb" x="160" y="60" text-anchor="middle" style="fill:var(--th);font:900 17px 'Big Shoulders Display',Impact,sans-serif;letter-spacing:.06em;transition:fill .45s"></text>
+            <rect x="98" y="14" width="124" height="80" rx="34" fill="url(#sideL)"/>
+            <rect x="98" y="14" width="124" height="80" rx="34" fill="url(#topD)" opacity=".7"/>
+            <!-- backrest -->
+            <path class="part base" d="M84 108C120 95 200 95 236 108 264 118 270 152 264 192L252 272C250 284 242 290 230 290H90C78 290 70 284 68 272L56 192C50 152 56 118 84 108Z"/>
+            <path class="part acc" d="M110 120C140 112 180 112 210 120L204 278H116Z"/>
+            <path class="pat" d="M110 120C140 112 180 112 210 120L204 278H116Z" fill="url(#p-diamond)"/>
+            <path d="M110 120C140 112 180 112 210 120L204 278H116Z" fill="none" stroke="rgba(0,0,0,.5)" stroke-width="3"/>
+            <path class="thr" d="M104 121C138 111 182 111 216 121M98 132 110 280M222 132 210 280M114 124 120 276M206 124 200 276" fill="none" style="stroke:var(--th)" stroke-width="1.2" stroke-dasharray="3 2.2"/>
+            <path d="M116 206H204" stroke="rgba(0,0,0,.45)" stroke-width="3"/><path class="thr" d="M116 209H204" style="stroke:var(--th)" stroke-width="1" stroke-dasharray="3 2.2"/>
+            <path d="M84 108C120 95 200 95 236 108 264 118 270 152 264 192L252 272C250 284 242 290 230 290H90C78 290 70 284 68 272L56 192C50 152 56 118 84 108Z" fill="url(#sideL)"/>
+            <path d="M84 108C120 95 200 95 236 108 264 118 270 152 264 192L252 272C250 284 242 290 230 290H90C78 290 70 284 68 272L56 192C50 152 56 118 84 108Z" fill="url(#topD)" opacity=".55"/>
+            <!-- cushion -->
+            <path class="part base" d="M46 300C108 287 212 287 274 300 292 304 296 322 290 340L280 372C276 384 264 390 250 390H70C56 390 44 384 40 372L30 340C24 322 28 304 46 300Z"/>
+            <path class="part acc" d="M98 304C135 297 185 297 222 304L216 378C180 384 140 384 104 378Z"/>
+            <path class="pat" d="M98 304C135 297 185 297 222 304L216 378C180 384 140 384 104 378Z" fill="url(#p-diamond)"/>
+            <path d="M98 304C135 297 185 297 222 304L216 378C180 384 140 384 104 378Z" fill="none" stroke="rgba(0,0,0,.5)" stroke-width="3"/>
+            <path class="thr" d="M92 306 98 380M228 306 222 380M102 307 108 375M218 307 212 375" fill="none" style="stroke:var(--th)" stroke-width="1.2" stroke-dasharray="3 2.2"/>
+            <path d="M46 300C108 287 212 287 274 300 292 304 296 322 290 340L280 372C276 384 264 390 250 390H70C56 390 44 384 40 372L30 340C24 322 28 304 46 300Z" fill="url(#sideL)"/>
+            <path d="M40 352C110 366 210 366 280 352L280 390H40Z" fill="#000" opacity=".35"/>
+            <!-- leather grain and the sweep that shows each change -->
+            <rect width="320" height="404" filter="url(#grain)" opacity=".35" style="mix-blend-mode:overlay"/>
+            <rect class="shine" width="320" height="404" fill="url(#shineG)"/>
+          </g>
+        </svg>
+        <span class="real" id="real"><img src="img/th-jeep-redblack.webp" width="96" height="96" alt=""><span id="realt"></span></span>
+        <span class="auto" data-es="Mostrando ideas">Showing ideas</span>
+        <p class="lbl" aria-live="polite"><b id="spec"></b><span data-es="Ilustración">Illustration</span></p>
+      </div>
+      <div class="panel">
+        <p class="ptitle" data-es="Empieza con un trabajo real">Start from a real job</p>
+        <div class="presets" id="presets"><button type="button" data-p="0" aria-pressed="false"><img src="img/th-jeep-redblack.webp" width="96" height="96" alt=""><span></span></button><button type="button" data-p="1" aria-pressed="false"><img src="img/th-hummer.webp" width="96" height="96" alt=""><span></span></button><button type="button" data-p="2" aria-pressed="false"><img src="img/th-camaro-zl1.webp" width="96" height="96" alt=""><span></span></button><button type="button" data-p="3" aria-pressed="false"><img src="img/th-jeep-white.webp" width="96" height="96" alt=""><span></span></button><button type="button" data-p="4" aria-pressed="false"><img src="img/th-accord-blue.webp" width="96" height="96" alt=""><span></span></button><button type="button" data-p="5" aria-pressed="false"><img src="img/th-truck-orange.webp" width="96" height="96" alt=""><span></span></button><button type="button" data-p="6" aria-pressed="false"><img src="img/th-tacoma-red.webp" width="96" height="96" alt=""><span></span></button></div>
+        <div class="tabs" role="tablist" aria-label="Seat options">
+          <button type="button" role="tab" id="t-base" aria-controls="o-base" aria-selected="true"><i id="ti-base"></i><span data-es="Base">Base</span></button>
+          <button type="button" role="tab" id="t-acc" aria-controls="o-acc" aria-selected="false"><i id="ti-acc"></i><span data-es="Centro">Insert</span></button>
+          <button type="button" role="tab" id="t-pat" aria-controls="o-pat" aria-selected="false"><i class="pt"></i><span data-es="Costura">Stitch</span></button>
+          <button type="button" role="tab" id="t-th" aria-controls="o-th" aria-selected="false"><i id="ti-th"></i><span data-es="Hilo">Thread</span></button>
+          <button type="button" role="tab" id="t-txt" aria-controls="o-txt" aria-selected="false"><i class="tx">Aa</i><span data-es="Bordado">Logo</span></button>
+        </div>
+        <div class="opt sw" id="o-base" role="tabpanel" aria-labelledby="t-base" data-k="base"></div>
+        <div class="opt sw" id="o-acc" role="tabpanel" aria-labelledby="t-acc" data-k="acc" hidden></div>
+        <div class="opt pills" id="o-pat" role="tabpanel" aria-labelledby="t-pat" data-k="pat" hidden></div>
+        <div class="opt sw" id="o-th" role="tabpanel" aria-labelledby="t-th" data-k="th" hidden></div>
+        <div class="opt" id="o-txt" role="tabpanel" aria-labelledby="t-txt" hidden>
+          <div class="txt">
+            <div><label for="embin" data-es="Bordado en la cabecera">Headrest embroidery</label><input id="embin" maxlength="10" placeholder="JEEP" autocomplete="off"></div>
+            <div><label for="dcar" data-es="Tu carro (opcional)">Your vehicle (optional)</label><input id="dcar" placeholder="Wrangler 2021" autocomplete="off"></div>
+          </div>
+        </div>
+        <div class="send">
           <a class="btn wa" id="design-wa" href="https://wa.me/17866700947" target="_blank" rel="noopener"><span data-es="Enviar este diseño">Send this design</span><span class="go" aria-hidden="true"><svg><use href="#arrow"/></svg></span></a>
+          <button type="button" class="ghost2" id="rand" data-es="Sorpréndeme">Surprise me</button>
         </div>
       </div>
     </div>
@@ -612,36 +692,62 @@ hooks.push(sayWord);
 slide(0);
 if (!still) new IntersectionObserver(e => { clearInterval(st); if (e[0].isIntersecting) st = setInterval(() => !document.hidden && slide((si + 1) % slides.length), 4200); }).observe($('.hero'));
 
-/* ---- Seat designer: plays real combos from the shop until you touch it ---- */
+/* ---- Seat designer: the seat updates on every tap; real jobs as starting points ---- */
 const C = {
-  base: [['#151515', 'Black', 'Negro'], ['#e9e7e1', 'White', 'Blanco'], ['#b4875a', 'Tan', 'Beige'], ['#5a5d64', 'Grey', 'Gris'], ['#e46a1e', 'Orange', 'Naranja']],
-  acc: [['#d3202a', 'Red', 'Rojo'], ['#1f5fd6', 'Blue', 'Azul'], ['#8fc6ee', 'Sky blue', 'Celeste'], ['#17b0a3', 'Teal', 'Turquesa'], ['#f2c11a', 'Yellow', 'Amarillo'], ['#43c23d', 'Green', 'Verde'], ['#e46a1e', 'Orange', 'Naranja'], ['#e9e7e1', 'White', 'Blanco'], ['#151515', 'Black', 'Negro']],
-  th: [['#e1262d', 'Red', 'Rojo'], ['#f2f2f2', 'White', 'Blanco'], ['#f2c11a', 'Yellow', 'Amarillo'], ['#3b3b3f', 'Black', 'Negro'], ['#4aa0ff', 'Blue', 'Azul']],
-  pat: [['diamond', 'Diamond', 'Diamante'], ['honey', 'Honeycomb', 'Panal'], ['stripes', 'Stripes', 'Rayas'], ['plain', 'Smooth', 'Liso']]
+  base: [['#151515', 'Black', 'Negro'], ['#e9e7e1', 'White', 'Blanco'], ['#b4875a', 'Tan', 'Beige'], ['#5a3a28', 'Brown', 'Café'], ['#5a5d64', 'Grey', 'Gris'], ['#e46a1e', 'Orange', 'Naranja'], ['#c81f28', 'Red', 'Rojo']],
+  acc: [['#d3202a', 'Red', 'Rojo'], ['#6e1420', 'Wine', 'Vino'], ['#1f5fd6', 'Blue', 'Azul'], ['#8fc6ee', 'Sky blue', 'Celeste'], ['#17b0a3', 'Teal', 'Turquesa'], ['#f2c11a', 'Yellow', 'Amarillo'], ['#43c23d', 'Green', 'Verde'], ['#e46a1e', 'Orange', 'Naranja'], ['#b4875a', 'Tan', 'Beige'], ['#e9e7e1', 'White', 'Blanco'], ['#151515', 'Black', 'Negro']],
+  th: [['#e1262d', 'Red', 'Rojo'], ['#f2f2f2', 'White', 'Blanco'], ['#f2c11a', 'Yellow', 'Amarillo'], ['#4aa0ff', 'Blue', 'Azul'], ['#3b3b3f', 'Black', 'Negro']],
+  pat: [['diamond', 'Diamond', 'Diamante'], ['honey', 'Honeycomb', 'Panal'], ['stripes', 'Channels', 'Canales'], ['perf', 'Perforated', 'Perforado'], ['plain', 'Smooth', 'Liso']]
 };
-const D = { base: 0, acc: 0, th: 0, pat: 0 }, des = $('#designer'), stage = $('.stage');
-const IDEAS = [[0, 0, 0, 0, ''], [0, 4, 0, 2, 'HUMMER'], [0, 2, 1, 1, 'ZL1'], [0, 1, 0, 3, ''], [1, 7, 3, 0, 'JEEP'], [4, 6, 3, 0, ''], [0, 3, 1, 0, '']];
-let auto = 0, ii = 0, touched = false;
-for (const k of ['base', 'acc', 'th']) $(`[data-k=${k}]`).innerHTML = C[k].map((c, i) => `<button type="button" style="--c:${c[0]}" data-i="${i}" aria-pressed="false"></button>`).join('');
-$('[data-k=pat]').innerHTML = C.pat.map((c, i) => `<button type="button" data-i="${i}" aria-pressed="false"></button>`).join('');
+const LIGHT = ['#e9e7e1', '#f2f2f2', '#f2c11a', '#8fc6ee'];
+/* base, insert, thread, pattern, embroidery, photo, label — each one matches a job in their photos */
+const IDEAS = [
+  [0, 0, 0, 0, 'JEEP', 'jeep-redblack', ['Jeep red', 'Jeep rojo']],
+  [0, 5, 2, 0, 'HUMMER', 'hummer', ['Hummer', 'Hummer']],
+  [0, 3, 1, 1, 'ZL1', 'camaro-zl1', ['Camaro', 'Camaro']],
+  [1, 9, 4, 0, 'JEEP', 'jeep-white', ['All white', 'Todo blanco']],
+  [0, 2, 4, 2, '', 'accord-blue', ['Blue channels', 'Canales azules']],
+  [5, 7, 4, 0, '', 'truck-orange', ['Orange truck', 'Troca naranja']],
+  [6, 0, 1, 0, 'TRD PRO', 'tacoma-red', ['All red', 'Todo rojo']]
+];
+const D = { base: 0, acc: 0, th: 0, pat: 0 }, cfg = $('#designer'), stage = $('#stage'), embin = $('#embin'), dcar = $('#dcar');
+let auto = 0, ii = 1, touched = false, preset = 0;
+for (const k of ['base', 'acc', 'th']) { const box = $('#o-' + k); box.innerHTML = C[k].map((c, i) => `<button type="button" style="--c:${c[0]}" data-i="${i}" aria-pressed="false"></button>`).join(''); }
+$('#o-pat').innerHTML = C.pat.map((c, i) => `<button type="button" data-i="${i}" aria-pressed="false"></button>`).join('');
 const nm = (k, i = D[k]) => C[k][i][lang === 'es' ? 2 : 1];
+const emb = () => embin.value.trim().toUpperCase();
+const spec = () => `${nm('base')} + ${nm('acc')} · ${nm('pat')} · ${T(nm('th') + ' thread', 'hilo ' + nm('th').toLowerCase())}${emb() ? ' · ' + T('embroidery', 'bordado') + ' “' + emb() + '”' : ''}`;
+function flash() { if (still) return; stage.classList.remove('flash'); void stage.offsetWidth; stage.classList.add('flash'); }
 function paint() {
-  stage.style.setProperty('--base', C.base[D.base][0]); stage.style.setProperty('--acc', C.acc[D.acc][0]); stage.style.setProperty('--th', C.th[D.th][0]);
-  $('#pb').setAttribute('fill', `url(#p-${C.pat[D.pat][0]})`); $('#pc').setAttribute('fill', `url(#p-${C.pat[D.pat][0]})`);
-  for (const k in D) $$(`[data-k=${k}] button`).forEach((b, i) => { b.setAttribute('aria-pressed', i === D[k]); if (k === 'pat') b.textContent = nm(k, i); else b.setAttribute('aria-label', nm(k, i)); });
-  const emb = $('#embin').value.trim().toUpperCase(); $('#emb').textContent = emb;
+  const c = k => C[k][D[k]][0];
+  $$('.part.base', stage).forEach(p => p.style.fill = c('base')); $$('.part.acc', stage).forEach(p => p.style.fill = c('acc'));
+  stage.style.setProperty('--th', c('th'));
+  $$('.pat', stage).forEach(p => p.setAttribute('fill', `url(#p-${C.pat[D.pat][0]})`));
+  $('#emb').textContent = emb() || (touched ? '' : embin.placeholder);
+  for (const k in D) $$(`#o-${k} button`).forEach((b, i) => { b.setAttribute('aria-pressed', i === D[k]); if (k === 'pat') b.textContent = nm(k, i); else b.setAttribute('aria-label', nm(k, i)); });
+  for (const k of ['base', 'acc', 'th']) { $('#ti-' + k).style.setProperty('--c', c(k)); $('#o-' + k).classList.toggle('light', LIGHT.includes(c(k))); }
+  $$('#presets button').forEach((b, i) => { b.setAttribute('aria-pressed', i === preset); $('span', b).textContent = IDEAS[i][6][lang === 'es' ? 1 : 0]; });
+  const r = $('#real'); r.classList.toggle('on', preset > -1); if (preset > -1) { $('img', r).src = $(`#presets [data-p="${preset}"] img`).src; $('#realt').textContent = T('Real job: ', 'Trabajo real: ') + IDEAS[preset][6][lang === 'es' ? 1 : 0]; }
   $('#spec').textContent = spec();
-  $('#design-wa').href = wa(T('Hi Top Seat Covers! I designed my seats on your site: ', '¡Hola Top Seat Covers! Diseñé mis asientos en su página: ') + spec() + T('. My vehicle is: ', '. Mi carro es: '));
-  if (touched) { $('#dz').hidden = false; $('#dzt').textContent = spec(); }
+  const car = dcar.value.trim();
+  $('#design-wa').href = wa(T('Hi Top Seat Covers! I designed my seats on your site: ', '¡Hola Top Seat Covers! Diseñé mis asientos en su página: ') + spec() + (car ? T('. My vehicle: ', '. Mi carro: ') + car : T('. My vehicle is: ', '. Mi carro es: ')));
+  if (touched) { $('#dz').hidden = false; $('#dzt').textContent = spec(); if (car && !$('#car').value) $('#car').value = car; }
 }
-const spec = () => { const e = $('#embin').value.trim().toUpperCase(); return `${nm('base')} + ${nm('acc')} · ${nm('pat')} · ${T(nm('th') + ' thread', 'hilo ' + nm('th').toLowerCase())}${e ? ' · ' + T('embroidery', 'bordado') + ' “' + e + '”' : ''}`; };
-function idea() { const [b, a, t, p, e] = IDEAS[ii % IDEAS.length]; Object.assign(D, { base: b, acc: a, th: t, pat: p }); $('#embin').placeholder = e || 'JEEP'; $('#emb').textContent = e; ii++; paint(); $('#emb').textContent = e; }
-function touch() { if (touched) return; touched = true; clearInterval(auto); des.classList.add('touched'); $('#embin').placeholder = 'JEEP'; }
-des.addEventListener('click', e => { const b = e.target.closest('[data-k] button'); if (!b) return; touch(); D[b.parentElement.dataset.k] = +b.dataset.i; paint(); say(); });
-$('#embin').addEventListener('input', () => { touch(); paint(); say(); });
+function apply(i) { const [b, a, t, p, e] = IDEAS[i]; Object.assign(D, { base: b, acc: a, th: t, pat: p }); preset = i; if (touched) embin.value = e; else embin.placeholder = e || 'JEEP'; paint(); flash(); }
+function touch() { if (touched) return; touched = true; clearInterval(auto); cfg.classList.add('touched'); if (!embin.value) embin.value = IDEAS[preset]?.[4] || ''; embin.placeholder = 'JEEP'; }
+function tab(id) { $$('.tabs [role=tab]').forEach(t => { const on = t.id === 't-' + id; t.setAttribute('aria-selected', on); $('#' + t.getAttribute('aria-controls')).hidden = !on; }); }
+$$('.tabs [role=tab]').forEach(t => t.addEventListener('click', () => { touch(); tab(t.id.slice(2)); }));
+$('.tabs').addEventListener('keydown', e => { const ts = $$('.tabs [role=tab]'), i = ts.findIndex(t => t.getAttribute('aria-selected') === 'true'), d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; const n = ts[(i + d + ts.length) % ts.length]; n.focus(); n.click(); });
+cfg.addEventListener('click', e => {
+  const b = e.target.closest('.opt button'), p = e.target.closest('#presets button');
+  if (p) { touch(); apply(+p.dataset.p); say(); return; }
+  if (!b) return; touch(); D[b.parentElement.dataset.k] = +b.dataset.i; preset = -1; paint(); flash(); say();
+});
+[embin, dcar].forEach(el => el.addEventListener('input', () => { touch(); paint(); say(); }));
+$('#rand').addEventListener('click', () => { touch(); const r = n => Math.floor(Math.random() * n); D.base = r(C.base.length); do D.acc = r(C.acc.length); while (C.acc[D.acc][0] === C.base[D.base][0]); D.th = r(C.th.length); D.pat = r(C.pat.length - 1); preset = -1; paint(); flash(); say(); });
 hooks.push(paint);
-idea();
-if (!still) new IntersectionObserver(e => { clearInterval(auto); if (e[0].isIntersecting && !touched) auto = setInterval(idea, 2600); }, { threshold: .4 }).observe(stage);
+apply(0);
+if (!still) new IntersectionObserver(e => { clearInterval(auto); if (e[0].isIntersecting && !touched) auto = setInterval(() => { apply(ii % IDEAS.length); ii++; }, 2600); }, { threshold: .5 }).observe(stage);
 
 /* ---- Before / after: sweeps by itself when it scrolls in, then drag ---- */
 const cmp = $('#cmp'), rng = $('input', cmp); let baT = false, baRaf = 0;
@@ -751,7 +857,7 @@ const SAY = {
 };
 let here = 'top', armed = false, idle = 0, shut = 0, typed = 0, over = false;
 const heroCta = () => vis.get($('.cta'));
-const fabSet = () => { const on = armed && !vis.get(form) && !(small.matches && heroCta()); fab.classList.toggle('on', on); if (!on) close(); };
+const fabSet = () => { const on = armed && !vis.get(form) && !(small.matches && (heroCta() || vis.get($('.panel')))); fab.classList.toggle('on', on); if (!on) close(); };
 function close() { clearTimeout(shut); clearTimeout(typed); fab.classList.remove('open'); }
 function talk(stay) {
   if (!fab.classList.contains('on') || document.hidden || (heroCta() && !wide.matches && !over)) return;
@@ -763,7 +869,7 @@ function talk(stay) {
 }
 const again = ms => { clearTimeout(idle); idle = setTimeout(() => talk(), ms); };
 const io = new IntersectionObserver(es => { es.forEach(e => vis.set(e.target, e.isIntersecting)); fabSet(); }, { rootMargin: '-64px 0px 0px' });
-[$('.cta'), form].forEach(el => io.observe(el)); small.addEventListener('change', fabSet);
+[$('.cta'), form, $('.panel')].forEach(el => io.observe(el)); small.addEventListener('change', fabSet);
 const spot = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) here = e.target.id || 'end'; }), { rootMargin: '-48% 0px -48% 0px' });
 ['#top', '#design', '#before', '#work', '#services', '#reviews', '#how', '.end'].forEach(s => spot.observe($(s)));
 addEventListener('scroll', () => { if (!over) close(); again(1300); }, { passive: true });
